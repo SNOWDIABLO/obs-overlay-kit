@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>obs-overlay-kit demo</title>
+  <style>
+    html, body { height: 100%; }
+    body { margin: 0; background: #12121c; font-family: system-ui, sans-serif; color:#eee; }
+    #stage { position: fixed; inset: 0; }
+    .alert {
+      position: absolute; top: 60px; left: 50%; transform: translate(-50%, -24px);
+      min-width: 320px; padding: 18px 26px; border-radius: 14px;
+      background: linear-gradient(135deg,#6d28d9,#2563eb);
+      box-shadow: 0 16px 40px rgba(0,0,0,.45); color: #fff; text-align: center;
+      opacity: 0; transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1);
+      font-size: 1.25rem; font-weight: 600;
+    }
+    .alert.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .alert small { display:block; font-weight:400; opacity:.85; font-size:.9rem; margin-top:4px; }
+    .hint { position: fixed; bottom: 20px; width: 100%; text-align: center; color:#8a8aa8; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="hint">obs-overlay-kit — les alertes passent une par une, dans l'ordre, sans se chevaucher.</div>
+
+  <script type="module">
+    import { AlertQueue } from '../index.js'
+
+    const stage = document.getElementById('stage')
+    const box = document.createElement('div')
+    box.className = 'alert'
+    stage.appendChild(box)
+
+    const q = new AlertQueue({
+      show: (d) => {
+        box.innerHTML = `${d.icon} ${d.user} <small>${d.msg}</small>`
+        box.classList.add('is-visible')
+        return new Promise((r) => setTimeout(r, 450))
+      },
+      hide: () => {
+        box.classList.remove('is-visible')
+        return new Promise((r) => setTimeout(r, 450))
+      },
+      holdMs: 1800,
+      gapMs: 500,
+    })
+
+    const samples = [
+      { icon: '💜', user: 'Maxou',   msg: 'vient de te suivre' },
+      { icon: '⭐', user: 'Nova',    msg: 's\'est abonné niveau 2' },
+      { icon: '🎁', user: 'Alexis',  msg: 'a offert 5 subs' },
+      { icon: '🔥', user: 'SnowFan', msg: 'a envoyé 500 bits' },
+    ]
+    let i = 0
+    // Enqueue one every 1.2s to show the queue holding them in line.
+    setInterval(() => { q.push(samples[i % samples.length]); i++ }, 1200)
+  </script>
+</body>
+</html>

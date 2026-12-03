@@ -1,0 +1,46 @@
+{
+  "name": "obs-overlay-kit",
+  "version": "0.1.0",
+  "description": "Tiny zero-dependency toolkit for building OBS / browser-source stream overlays: transparent canvas setup and a serial alert queue.",
+  "type": "module",
+  "main": "index.js",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "obs",
+    "obs-studio",
+    "browser-source",
+    "overlay",
+    "stream-overlay",
+    "twitch",
+    "streaming",
+    "alert-queue",
+    "alerts",
+    "zero-dependency"
+  ],
+  "author": "SnowDiablo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SNOWDIABLO/obs-overlay-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SNOWDIABLO/obs-overlay-kit/issues"
+  },
+  "homepage": "https://github.com/SNOWDIABLO/obs-overlay-kit#readme",
+  "scripts": {
+    "test": "node test/kit.test.js"
+  }
+}
